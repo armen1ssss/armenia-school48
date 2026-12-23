@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Прямой эфир Армянской воскресной школы имени С. А. Казарова в Липецке: трансляции занятий, праздников и открытых уроков">
+  <title>Прямой эфир — Армянская воскресная школа им. С. А. Казарова</title>
+  <link rel="stylesheet" href="v2.css">
+  <link rel="icon" href="assets/logo-final.png">
+</head>
+<body>
+<header class="header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <img data-logo src="assets/logo-final.png" alt="Логотип школы">
+      <span>Армянская воскресная школа<br>им. С. А. Казарова</span>
+    </a>
+
+    <div class="mobile-actions">
+      <a class="mobile-call" href="tel:+79155518150" data-phone-link>Записаться</a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="about.html">Наша история</a>
+      <a href="more.html">О нас</a>
+      <a href="index.html#news">Новости</a>
+      <a class="nav-live" href="live.html"><span class="live-dot" aria-hidden="true"></span>Прямой эфир</a>
+      <a class="btn btn-dark" href="tel:+79155518150" data-phone-link>Позвонить</a>
+      <a class="btn btn-primary" href="index.html#contacts">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="more-hero">
+    <div class="container">
+      <span class="eyebrow">Прямой эфир</span>
+      <h1 data-bind="live.title">Прямой эфир школы</h1>
+      <p data-bind="live.description">Здесь появятся трансляции занятий, праздников и открытых уроков. Сохраните эту страницу: она не меняется, и когда начнётся эфир, видео появится прямо здесь.</p>
+      <p><span class="live-status" data-live-status>Сейчас эфира нет</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="video-frame live-frame" id="livePlayerWrap">
+        <div class="live-offline" data-live-offline>
+          <strong>Сейчас эфира нет</strong>
+          <p data-bind="live.scheduledText">Сейчас эфира нет. О следующей трансляции мы напишем в наших социальных сетях.</p>
+          <a class="btn btn-primary" href="index.html#videos">Смотреть записанные видео</a>
+        </div>
+      </div>
+
+      <div class="live-actions">
+        <a class="btn btn-live" data-live-watch hidden href="#" target="_blank" rel="noopener">Открыть трансляцию на площадке ↗</a>
+        <a class="btn" href="index.html#videos">Все видео школы</a>
+      </div>
+
+      <p class="live-page-note">
+        Эта страница — постоянная ссылка школы на эфиры: <b>armenia-school48.ru/live.html</b>.
+        Её можно указывать в объявлениях, на визитках и в социальных сетях: адрес никогда не меняется,
+        а когда трансляция начнётся, плеер появится прямо здесь.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Как смотреть</span>
+          <h2>Три простых шага</h2>
+        </div>
+      </div>
+      <div class="programs">
+        <article class="program">
+          <span class="program-no">01 · ✦</span>
+          <h3>Сохраните ссылку</h3>
+          <p>Добавьте эту страницу в закладки или поделитесь ею с близкими — она одна и та же для всех эфиров.</p>
+        </article>
+        <article class="program">
+          <span class="program-no">02 · ◷</span>
+          <h3>Загляните к началу</h3>
+          <p>Откройте страницу за несколько минут до объявленного времени: когда школа выйдет в эфир, здесь появится плеер и загорится табличка «Сейчас в эфире».</p>
+        </article>
+        <article class="program">
+          <span class="program-no">03 · ▶</span>
+          <h3>Не успели — смотрите запись</h3>
+          <p>После эфира моменты школы остаются в разделе видео на главной странице сайта.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Записи</span>
+          <h2>Последние видео</h2>
+        </div>
+        <p>Занятия, праздники и жизнь школы в записях.</p>
+      </div>
+      <div class="live-latest" id="liveLatestVideos">
+        <a class="latest-video-card" href="index.html#videos"><span>Смотреть видео школы →</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot">
+    <span>© 2026 Армянская воскресная школа имени С. А. Казарова<span class="foot-req">Исполнитель: <span data-bind="requisites.executor">ИП Мартиросян Алина Айкази</span> · ИНН <span data-bind="requisites.inn">482300016800</span></span></span>
+    <a href="index.html">На главную →</a>
+    <a href="admin/">Админка сайта</a>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
