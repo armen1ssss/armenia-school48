@@ -24,13 +24,15 @@
   }
 
   function detectKind(kind, src) {
-    if (kind && kind !== 'auto') return kind;
+    /* Домен в ссылке надёжнее выбора в CMS: если вставили ссылку VK,
+       а площадкой выбран Rutube, всё равно заработает VK-плеер. */
     var s = String(src || '');
     if (/rutube\.ru/i.test(s)) return 'rutube';
     if (/vkvideo\.ru|vk\.com\/video/i.test(s)) return 'vk';
     if (/youtube\.com|youtu\.be/i.test(s)) return 'youtube';
     if (/\.m3u8(\?|$)/i.test(s)) return 'hls';
     if (/\.mp4(\?|$)/i.test(s) || /^assets\//.test(s)) return 'file';
+    if (kind && kind !== 'auto') return kind;
     return 'embed';
   }
 
@@ -370,12 +372,6 @@
       ['Юридический адрес', r.legalAddress],
       ['ИНН', r.inn],
       ['ОГРН ИП', (r.ogrnip || '') + (r.ogrnipDate ? ' от ' + r.ogrnipDate + ' г.' : '')],
-      ['Расчётный счёт', r.account],
-      ['Банк', r.bank],
-      ['БИК', r.bik],
-      ['Корр. счёт', r.corrAccount],
-      ['ИНН банка', r.bankInn],
-      ['КПП банка', r.bankKpp]
     ].filter(function (row) { return row[1]; });
     document.querySelectorAll('[data-requisites]').forEach(function (box) {
       box.innerHTML = '';
