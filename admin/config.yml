@@ -205,9 +205,3 @@ collections:
               - { label: "ИНН", name: inn, widget: string }
               - { label: "ОГРН ИП", name: ogrnip, widget: string }
               - { label: "Дата ОГРН ИП (дд.мм.гггг)", name: ogrnipDate, widget: string, required: false }
-              - { label: "Расчётный счёт", name: account, widget: string }
-              - { label: "Банк", name: bank, widget: string }
-              - { label: "БИК", name: bik, widget: string }
-              - { label: "Корр. счёт", name: corrAccount, widget: string }
-              - { label: "ИНН банка", name: bankInn, widget: string }
-              - { label: "КПП банка", name: bankKpp, widget: string }
