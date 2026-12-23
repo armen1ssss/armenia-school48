@@ -414,19 +414,48 @@
     initHls();
   }
 
-  function renderLatestVideos(data) {
+  /* Записи эфиров: отдельный список live.recordings из CMS.
+     Клик по карточке играет запись в верхнем плеере страницы эфира.
+     Если список пуст, секция не показывается вовсе. */
+  function playRecording(item) {
+    var wrap = document.getElementById('livePlayerWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    wrap.appendChild(makePlayer({ kind: 'auto', src: item.url, poster: item.poster || '' }, item.title));
+    document.querySelectorAll('[data-live-watch]').forEach(function (el) {
+      var w = watchUrlFor('auto', item.url);
+      if (w) { el.href = w; el.hidden = false; } else { el.hidden = true; }
+    });
+    initHls();
+    if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderRecordings(data) {
     var box = document.getElementById('liveLatestVideos');
+    var section = document.getElementById('liveRecordingsSection');
+    var list = ((data.live && Array.isArray(data.live.recordings)) ? data.live.recordings : [])
+      .filter(function (r) { return r && r.url; });
     if (!box) return;
     box.innerHTML = '';
-    visibleVideos(data).slice(0, 3).forEach(function (v) {
-      var a = h('a', 'latest-video-card');
-      a.href = 'index.html#videos';
-      if (v.poster) {
-        var img = h('img'); img.src = normPath(v.poster); img.alt = v.title || ''; img.loading = 'lazy';
-        a.appendChild(img);
+    if (!list.length) {
+      if (section) section.hidden = true;
+      return;
+    }
+    if (section) section.hidden = false;
+    list.forEach(function (r) {
+      var btn = h('button', 'latest-video-card');
+      btn.type = 'button';
+      var thumb = h('span', 'latest-video-thumb');
+      if (r.poster) {
+        var img = h('img'); img.src = normPath(r.poster); img.alt = r.title || ''; img.loading = 'lazy';
+        thumb.appendChild(img);
+      } else {
+        thumb.appendChild(h('span', 'latest-video-placeholder', '\u25B6'));
       }
-      a.appendChild(h('span', '', v.title));
-      box.appendChild(a);
+      btn.appendChild(thumb);
+      btn.appendChild(h('span', 'latest-video-title', r.title || 'Запись эфира'));
+      btn.addEventListener('click', function () { playRecording(r); });
+      box.appendChild(btn);
     });
   }
 
@@ -440,7 +469,7 @@
     renderSocials(data);
     renderRequisites(data);
     renderLive(data);
-    renderLatestVideos(data);
+    renderRecordings(data);
     initHls();
   }
 

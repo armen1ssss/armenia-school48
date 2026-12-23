@@ -235,7 +235,8 @@
     "provider": "rutube",
     "url": "",
     "watchUrl": "",
-    "poster": ""
+    "poster": "",
+    "recordings": []
   },
   "programs": [
     {
