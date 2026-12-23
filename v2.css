@@ -648,3 +648,13 @@ body.is-live .nav-live{color:#e5484d}
  .req-list{grid-template-columns:1fr}
  .nav-live{font-size:.78rem}
 }
+
+/* Записи эфиров: карточки одинаковой высоты, заглушка вместо отсутствующей обложки */
+.latest-video-card{display:flex;flex-direction:column;width:100%;border:0;padding:0;font:inherit;text-align:left;cursor:pointer}
+.latest-video-card .latest-video-thumb{display:block;height:170px;flex:none;padding:0;background:linear-gradient(135deg,#4a3f3a,#211d1b);position:relative}
+.latest-video-card .latest-video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.latest-video-card .latest-video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0;font-size:3rem;color:#F29C38}
+.latest-video-card .latest-video-title{display:block;margin-top:auto;padding:16px 20px;font-weight:800}
+#liveRecordingsSection[hidden]{display:none}
+.more-hero .live-status{background:var(--basalt);border-color:var(--basalt);color:#fff}
+.more-hero .live-status.is-on{background:#e5484d;border-color:#e5484d}

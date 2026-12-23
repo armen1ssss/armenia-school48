@@ -162,6 +162,15 @@ collections:
               - { label: "Ссылка на трансляцию", name: url, widget: string, required: false, hint: "Ссылка на эфир со страницы трансляции или весь код вставки плеера (<iframe ...>) — подойдёт любой вариант. Для приватного видео Rutube нужна ссылка с ключом ?p=..." }
               - { label: "Ссылка кнопки «открыть на площадке»", name: watchUrl, widget: string, required: false, hint: "Обычно оставьте пустым — адрес определится сам." }
               - { label: "Кадр-обложка", name: poster, widget: image, required: false }
+              - label: "Записи эфиров"
+                name: recordings
+                widget: list
+                required: false
+                hint: "Записи прошедших трансляций. Пока список пуст, блок на странице эфира не показывается."
+                fields:
+                  - { label: "Название", name: title, widget: string }
+                  - { label: "Ссылка на запись", name: url, widget: string, hint: "Ссылка на страницу записи или код плеера — подойдёт любой вариант" }
+                  - { label: "Обложка", name: poster, widget: image, required: false, hint: "Необязательно: загрузите картинку или вставьте ссылку на кадр" }
 
           - label: "Направления обучения (О нас)"
             name: programs
