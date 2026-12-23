@@ -163,6 +163,14 @@
   ],
   "videos": [
     {
+      "title": "Армянская воскресная школа",
+      "kind": "rutube",
+      "src": "https://rutube.ru/video/private/1a137b25d13f9ad7e7af3fc2675505d4/?p=21KsYAG18qS2XJY9b-Ik8w",
+      "file": "",
+      "poster": "",
+      "hidden": false
+    },
+    {
       "title": "Жизнь Армянской воскресной школы",
       "kind": "file",
       "src": "assets/school-video.mp4",

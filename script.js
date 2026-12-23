@@ -40,7 +40,7 @@ function initVideoCarousel(){
  const section=document.querySelector('.video-section');if(!section)return;
  const slides=[...section.querySelectorAll('.video-slide')];if(!slides.length)return;let active=0,inView=false;
  slides.forEach(slide=>{const v=slide.querySelector('video');if(!v)return;const orient=()=>{slide.classList.toggle('is-portrait',v.videoHeight>v.videoWidth);slide.classList.toggle('is-landscape',v.videoWidth>=v.videoHeight)};v.addEventListener('loadedmetadata',orient);if(v.readyState>=1)orient()});
- function stopAll(){slides.forEach(s=>s.querySelector('video')?.pause())}
+ function stopAll(){slides.forEach(s=>{s.querySelector('video')?.pause();s.querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({type:'player:pause',data:{}}),'https://rutube.ru')}catch(e){}})})}
  function render(n){stopAll();active=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===active));const counter=section.querySelector('.video-count b');if(counter)counter.textContent=String(active+1).padStart(2,'0');if(inView&&active===0)slides[0].querySelector('video')?.play().catch(()=>{})}
  section.querySelector('.video-prev')?.addEventListener('click',()=>render(active-1));section.querySelector('.video-next')?.addEventListener('click',()=>render(active+1));
  new IntersectionObserver(entries=>{inView=entries[0].isIntersecting&&entries[0].intersectionRatio>=.45;if(inView&&active===0){slides[0].querySelector('video')?.play().catch(()=>{})}else stopAll()},{threshold:[0,.45,.7]}).observe(section);

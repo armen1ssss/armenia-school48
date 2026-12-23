@@ -5,15 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Админка сайта — Армянская воскресная школа</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #3A3331; }
+    #cms-loading { max-width: 560px; }
+    #cms-loading h1 { font-size: 1.4rem; }
+    #cms-loading p { line-height: 1.6; color: #746965; }
+  </style>
 </head>
 <body>
+  <div id="cms-loading">
+    <h1>Админка сайта загружается…</h1>
+    <p>Если экран пустой дольше 10 секунд, обновите страницу (Ctrl+F5) или откройте
+       <a href="https://github.com/armen1ssss/armenia-school48/blob/main/ADMIN.md">инструкцию по входу в CMS</a>.</p>
+  </div>
   <script>
+    var cmsFallbackTried = false;
     function loadSveltiaFallback() {
+      if (cmsFallbackTried) return;
+      cmsFallbackTried = true;
       var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@sveltia/cms/dist/sveltia-cms.js';
+      s.src = 'https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js';
       document.body.appendChild(s);
     }
+    function hideLoadingWhenReady() {
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (window.CMS) {
+          var el = document.getElementById('cms-loading');
+          if (el) el.remove();
+          clearInterval(iv);
+        } else if (tries === 16) { /* ~8 секунд без CMS — пробуем второй CDN */
+          loadSveltiaFallback();
+        } else if (tries > 40) {
+          clearInterval(iv);
+        }
+      }, 500);
+    }
+    hideLoadingWhenReady();
   </script>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" onerror="loadSveltiaFallback()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms/dist/sveltia-cms.js" onerror="loadSveltiaFallback()"></script>
 </body>
 </html>

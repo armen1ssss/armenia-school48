@@ -181,7 +181,30 @@
   }
 
   var hlsVideos = [];
-  function makePlayer(item, titleForAria) {
+
+  /* Автозапуск стартового видео на Rutube: официальные postMessage-команды
+     player:mute + player:play после события player:ready (проверка origin). */
+  function attachRutubeAutoplay(iframe) {
+    var done = false;
+    function post(type) {
+      try { iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: {} }), 'https://rutube.ru'); } catch (e) { /* ignore */ }
+    }
+    function onMsg(ev) {
+      if (ev.origin !== 'https://rutube.ru' || ev.source !== iframe.contentWindow) return;
+      var msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg && msg.type === 'player:ready' && !done) {
+        done = true;
+        post('player:mute');
+        post('player:play');
+        window.removeEventListener('message', onMsg);
+      }
+    }
+    window.addEventListener('message', onMsg);
+    setTimeout(function () { window.removeEventListener('message', onMsg); }, 30000);
+  }
+
+  function makePlayer(item, titleForAria, opts) {
     var r = resolveEmbed(item.kind, item.src);
     if (r.type === 'video') {
       var v = h('video', 'local-video');
@@ -201,11 +224,17 @@
       return hv;
     }
     var f = document.createElement('iframe');
-    f.src = r.url;
+    var url = r.url;
+    if (opts && opts.autoplay) {
+      if (/youtube\.com\/embed\//.test(url)) url += (url.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1&mute=1';
+      else if (/vkvideo\.ru\/video_ext\.php/.test(url)) url += (url.indexOf('autoplay=') === -1 ? '&autoplay=1' : '');
+    }
+    f.src = url;
     f.title = titleForAria || 'Видео';
     f.loading = 'lazy';
     f.allowFullscreen = true;
     f.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+    if (opts && opts.autoplay && /rutube\.ru\/play\/embed\//.test(url)) attachRutubeAutoplay(f);
     return f;
   }
 
@@ -249,7 +278,7 @@
       slide.setAttribute('data-video-index', String(i));
       var frame = h('div', 'video-frame');
       if (v.poster) frame.style.setProperty('--video-poster', "url('" + normPath(v.poster) + "')");
-      frame.appendChild(makePlayer(v, v.title));
+      frame.appendChild(makePlayer(v, v.title, { autoplay: i === 0 }));
       var info = h('div', 'video-info');
       info.appendChild(h('span', '', String(i + 1).padStart(2, '0')));
       info.appendChild(h('h3', '', v.title));
