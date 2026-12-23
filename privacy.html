@@ -6,17 +6,18 @@
   <meta name="description" content="Политика конфиденциальности Армянской воскресной школы имени С. А. Казарова">
   <title>Политика конфиденциальности — Армянская воскресная школа</title>
   <link rel="stylesheet" href="v2.css">
+  <link rel="icon" href="assets/logo-final.png">
 </head>
 <body>
 <header class="header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html">
-      <img src="assets/logo-final.png" alt="Логотип школы">
+      <img data-logo src="assets/logo-final.png" alt="Логотип школы">
       <span>Армянская воскресная школа<br>им. С. А. Казарова</span>
     </a>
 
     <div class="mobile-actions">
-      <a class="mobile-call" href="tel:+79155518150">Записаться</a>
+      <a class="mobile-call" href="tel:+79155518150" data-phone-link>Записаться</a>
       <button class="menu-toggle"
               aria-label="Открыть меню"
               aria-expanded="false">☰</button>
@@ -26,7 +27,7 @@
       <a href="index.html">Главная</a>
       <a href="about.html">Наша история</a>
       <a href="more.html">О нас</a>
-      <a class="btn btn-dark" href="tel:+79155518150">Позвонить</a>
+      <a class="nav-live" href="live.html"><span class="live-dot" aria-hidden="true"></span>Прямой эфир</a><a class="btn btn-dark" href="tel:+79155518150" data-phone-link>Позвонить</a>
     </nav>
   </div>
 </header>
@@ -36,7 +37,7 @@
     <div class="container">
       <span class="eyebrow">Правовая информация</span>
       <h1>Политика конфиденциальности</h1>
-      <p>Дата публикации: 16 августа 2026 года</p>
+      <p>Дата публикации: 16 августа 2026 года · обновлено: 23 декабря 2026 года</p>
     </div>
   </section>
 
@@ -68,7 +69,7 @@
       <p>
         Сайт содержит ссылки на ВКонтакте, MAX, Rutube и Instagram*.
         При переходе на сторонний ресурс обработка информации
-        регулируется политикой соответствующего сервиса.
+        регулируется политикой соответствующего сервиса. На странице «Прямой эфир» и в разделе видео могут быть встроены плееры RuTube, VK Видео или YouTube.
       </p>
       <p class="social-disclaimer">
         * Instagram принадлежит компании Meta, признанной
@@ -82,20 +83,22 @@
         неправомерного доступа и распространения.
       </p>
 
-      <h2>6. Контакты</h2>
+      <h2>6. Оператор и реквизиты</h2>
+      <p>Оператор обработки информации посетителей сайта:</p>
+      <div data-requisites><dl class="req-list"><div><dt>Исполнитель</dt><dd>ИП Мартиросян Алина Айкази</dd></div><div><dt>Юридический адрес</dt><dd>398005, Липецкая обл, Липецк г, Первомайская ул, дом № 121</dd></div><div><dt>ИНН</dt><dd>482300016800</dd></div><div><dt>ОГРН ИП</dt><dd>304482213800061 от 17.05.2022 г.</dd></div><div><dt>Расчётный счёт</dt><dd>40802810435710005518</dd></div><div><dt>Банк</dt><dd>ПАО Сбербанк, Алтайское отделение №8644</dd></div><div><dt>БИК</dt><dd>040173604</dd></div><div><dt>Корр. счёт</dt><dd>30101810200000000604</dd></div><div><dt>ИНН банка</dt><dd>7707083899</dd></div><div><dt>КПП банка</dt><dd>482543001</dd></div></dl></div>
+
+      <h2>7. Контакты</h2>
+      <p>По вопросам обработки информации можно обратиться по следующим контактам:</p>
+      
       <p>
-        По вопросам обработки информации можно обратиться по адресу:
-        <a class="contact-email"
-           href="mailto:alinamartirosyan17@gmail.com">
-          alinamartirosyan17@gmail.com
-        </a>
+        <a class="contact-email" data-email-link data-bind="site.email" href="mailto:alinamartirosyan17@gmail.com">alinamartirosyan17@gmail.com</a>
       </p>
       <p>
         Телефон:
-        <a href="tel:+79155518150">+7 (915) 551-81-50</a>
+        <a href="tel:+79155518150" data-phone-link data-bind="site.phoneDisplay">+7 (915) 551-81-50</a>
       </p>
       <p>
-        Адрес: г. Липецк, Сиреневый проезд, д. 9, школа № 63.
+        Адрес: <span data-bind="site.address">г. Липецк, Сиреневый проезд, д. 9, школа № 63</span>.
       </p>
     </div>
   </section>
@@ -103,11 +106,12 @@
 
 <footer class="footer">
   <div class="container foot">
-    <span>© 2026 Армянская воскресная школа имени С. А. Казарова</span>
+    <span>© 2026 Армянская воскресная школа имени С. А. Казарова<span class="foot-req">Исполнитель: <span data-bind="requisites.executor">ИП Мартиросян Алина Айкази</span> · ИНН <span data-bind="requisites.inn">482300016800</span></span></span>
     <a href="index.html">На главную →</a>
+    <a href="admin/">Админка сайта</a>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="content.js"></script><script src="script.js"></script>
 </body>
 </html>

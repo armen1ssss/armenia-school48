@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# CMS сайта: Sveltia CMS (GitHub backend, вход по персональному токену).
+# Редактируется один файл content.json — из него content.js собирает страницы.
+# Инструкция для редактора: ../ADMIN.md
+site_url: https://armenia-school48.ru
+locale: ru
+
+backend:
+  name: github
+  repo: armen1ssss/armenia-school48
+  branch: main
+  # Вход только по личному токену GitHub (fine-grained PAT):
+  # сервер и OAuth-прокси для GitHub Pages не нужны.
+  auth_methods: [token]
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: content
+    label: "Контент сайта"
+    files:
+      - name: main
+        label: "Весь сайт"
+        file: content.json
+        format: json
+        fields:
+          - label: "Настройки сайта"
+            name: site
+            widget: object
+            fields:
+              - { label: "Логотип", name: logo, widget: image, required: false, hint: "Сейчас используется assets/logo-final.png. Можно загрузить новый файл — он попадёт в assets/uploads." }
+              - { label: "Телефон (для ссылок, без пробелов)", name: phone, widget: string, hint: "Например: +79155518150" }
+              - { label: "Телефон (на сайте)", name: phoneDisplay, widget: string, hint: "Например: +7 (915) 551-81-50" }
+              - { label: "Электронная почта", name: email, widget: string }
+              - { label: "Адрес школы полностью", name: address, widget: string }
+              - { label: "Адрес коротко (на карте)", name: addressShort, widget: string }
+              - { label: "Подпись адреса на карте", name: addressPlace, widget: string }
+              - { label: "Ссылка «Открыть в Яндекс Картах»", name: mapUrl, widget: string, required: false }
+
+          - label: "Социальные сети"
+            name: socials
+            widget: object
+            fields:
+              - { label: "ВКонтакте", name: vk, widget: string, required: false }
+              - { label: "Instagram* (ссылка)", name: instagram, widget: string, required: false }
+              - { label: "Instagram* (подпись)", name: instagramHandle, widget: string, required: false, hint: "Например: @armenian_community48" }
+              - { label: "Канал в MAX", name: max, widget: string, required: false }
+
+          - label: "Главный экран"
+            name: hero
+            widget: object
+            fields:
+              - { label: "Заголовок на фото", name: title, widget: string }
+              - { label: "Подзаголовок на фото", name: subtitle, widget: string }
+              - { label: "Заголовок справа", name: asideTitle, widget: string }
+              - { label: "Текст справа", name: asideText, widget: text }
+              - { label: "Цифра учеников", name: students, widget: string }
+              - { label: "Подпись учеников", name: studentsLabel, widget: string }
+              - { label: "Возраст поступления", name: ageFrom, widget: string }
+              - { label: "Подпись возраста", name: ageLabel, widget: string }
+
+          - label: "О школе (главная страница)"
+            name: about
+            widget: object
+            fields:
+              - { label: "Ведущий текст", name: lead, widget: text }
+              - { label: "Текст", name: text, widget: text }
+              - label: "Цифры факты"
+                name: facts
+                widget: list
+                fields:
+                  - { label: "Цифра", name: value, widget: string }
+                  - { label: "Подпись", name: label, widget: string }
+
+          - label: "Страница «Наша история»"
+            name: aboutPage
+            widget: object
+            fields:
+              - { label: "Большой заголовок", name: introTitle, widget: text, hint: "Каждая строка — с новой строки" }
+              - { label: "Подзаголовок под заголовком", name: introSubtitle, widget: string }
+              - { label: "Имя школы (заголовок)", name: nameTitle, widget: string }
+              - { label: "Цитата под именем", name: quote, widget: text }
+              - { label: "Текст под цитатой", name: nameText, widget: text }
+              - { label: "Заголовок миссии", name: missionTitle, widget: string }
+              - { label: "Текст миссии", name: missionText, widget: text }
+              - label: "Список миссии"
+                name: missionList
+                widget: list
+                fields:
+                  - { label: "Пункт", name: text, widget: string }
+              - { label: "Цель (последний абзац)", name: missionGoal, widget: text }
+              - { label: "Заголовок «Культурный центр»", name: communityTitle, widget: string }
+              - { label: "Текст «Культурный центр»", name: communityText, widget: text }
+
+          - label: "Образовательный процесс (страница «Наша история»)"
+            name: methods
+            widget: list
+            fields:
+              - { label: "Метка", name: tag, widget: string }
+              - { label: "Заголовок", name: title, widget: string }
+              - { label: "Текст", name: text, widget: text }
+              - { label: "Фото", name: photo, widget: image }
+
+          - label: "Новости"
+            name: news
+            widget: list
+            hint: "Порядок в списке = порядок на сайте. Первое фото — обложка приёма."
+            fields:
+              - { label: "Метка", name: tag, widget: string }
+              - { label: "Заголовок", name: title, widget: string }
+              - { label: "Текст", name: text, widget: text }
+              - { label: "Фото", name: photo, widget: image }
+              - { label: "Подпись миниатюры в ленте", name: thumbLabel, widget: string, required: false }
+              - { label: "Ссылка", name: link, widget: string, hint: "Например: tel:+79155518150 или https://instagram.com/..." }
+              - { label: "Текст ссылки", name: linkLabel, widget: string }
+              - { label: "Служебный класс (обычно пусто)", name: extraClass, widget: string, required: false }
+
+          - label: "Видео"
+            name: videos
+            widget: list
+            hint: "Чтобы добавить видео: вставьте ссылку на Rutube, VK Видео или YouTube — или загрузите файл кнопкой выше. Порядок в списке = порядок в карусели."
+            fields:
+              - { label: "Название", name: title, widget: string }
+              - label: "Тип видео"
+                name: kind
+                widget: select
+                options:
+                  - { label: "Определить по ссылке автоматически", value: auto }
+                  - { label: "Файл на сайте (mp4)", value: file }
+                  - { label: "Rutube", value: rutube }
+                  - { label: "VK Видео", value: vk }
+                  - { label: "YouTube", value: youtube }
+                  - { label: "Прямая трансляция HLS (m3u8)", value: hls }
+                  - { label: "Сторонний плеер (уже ссылка для вставки)", value: embed }
+                default: auto
+              - { label: "Ссылка или файл видео", name: src, widget: string, hint: "Ссылка на страницу видео, ссылка плеера, код вставки <iframe ...> целиком или путь к файлу, например assets/uploads/2026.mp4" }
+              - { label: "Файл видео с компьютера", name: file, widget: file, required: false, hint: "Необязательно: загрузите mp4, если видео маленькое. Для больших видео лучше ссылка на Rutube/VK." }
+              - { label: "Кадр-обложка (poster)", name: poster, widget: image, required: false, hint: "Необязательно. Для ссылок плееров обложка не нужна." }
+              - { label: "Скрыть с сайта", name: hidden, widget: boolean, default: false, required: false }
+
+          - label: "Прямой эфир"
+            name: live
+            widget: object
+            fields:
+              - { label: "Сейчас в эфире (включить плеер)", name: enabled, widget: boolean, default: false, hint: "Включите перед трансляцией и вставьте ссылку ниже. После эфира выключите." }
+              - { label: "Заголовок", name: title, widget: string }
+              - { label: "Описание", name: description, widget: text }
+              - { label: "Текст, когда эфира нет", name: scheduledText, widget: text }
+              - label: "Площадка эфира"
+                name: provider
+                widget: select
+                options:
+                  - { label: "Определить по ссылке автоматически", value: auto }
+                  - { label: "Rutube", value: rutube }
+                  - { label: "VK Видео", value: vk }
+                  - { label: "YouTube", value: youtube }
+                  - { label: "Прямая трансляция HLS (m3u8)", value: hls }
+                  - { label: "Файл на сайте (mp4)", value: file }
+                  - { label: "Сторонний плеер (уже ссылка для вставки)", value: embed }
+                default: rutube
+              - { label: "Ссылка на трансляцию", name: url, widget: string, required: false, hint: "Ссылка на эфир со страницы трансляции или весь код вставки плеера (<iframe ...>) — подойдёт любой вариант. Для приватного видео Rutube нужна ссылка с ключом ?p=..." }
+              - { label: "Ссылка кнопки «открыть на площадке»", name: watchUrl, widget: string, required: false, hint: "Обычно оставьте пустым — адрес определится сам." }
+              - { label: "Кадр-обложка", name: poster, widget: image, required: false }
+
+          - label: "Направления обучения (О нас)"
+            name: programs
+            widget: list
+            fields:
+              - { label: "Номер и знак", name: "no", widget: string }
+              - { label: "Название", name: title, widget: string }
+              - { label: "Текст", name: text, widget: text }
+
+          - label: "Возрастные группы (О нас)"
+            name: ages
+            widget: list
+            fields:
+              - { label: "Возраст", name: range, widget: string }
+              - { label: "Название", name: title, widget: string }
+              - { label: "Текст", name: text, widget: text }
+              - { label: "Текст ссылки", name: linkLabel, widget: string }
+
+          - label: "Партнёры (О нас)"
+            name: partners
+            widget: list
+            fields:
+              - { label: "Тип партнёра", name: kind, widget: string }
+              - { label: "Название", name: title, widget: string }
+
+          - label: "Блок «Набор открыт»"
+            name: admission
+            widget: object
+            fields:
+              - { label: "Заголовок", name: title, widget: string }
+              - { label: "Текст", name: text, widget: text }
+              - { label: "Текст кнопки", name: button, widget: string }
+
+          - label: "Реквизиты исполнителя (ИП)"
+            name: requisites
+            widget: object
+            hint: "Эти данные показываются в блоке «Реквизиты исполнителя» на главной странице, в подвале сайта и в Политике конфиденциальности."
+            fields:
+              - { label: "Исполнитель", name: executor, widget: string }
+              - { label: "Юридический адрес", name: legalAddress, widget: string }
+              - { label: "ИНН", name: inn, widget: string }
+              - { label: "ОГРН ИП", name: ogrnip, widget: string }
+              - { label: "Дата ОГРН ИП (дд.мм.гггг)", name: ogrnipDate, widget: string, required: false }
+              - { label: "Расчётный счёт", name: account, widget: string }
+              - { label: "Банк", name: bank, widget: string }
+              - { label: "БИК", name: bik, widget: string }
+              - { label: "Корр. счёт", name: corrAccount, widget: string }
+              - { label: "ИНН банка", name: bankInn, widget: string }
+              - { label: "КПП банка", name: bankKpp, widget: string }
